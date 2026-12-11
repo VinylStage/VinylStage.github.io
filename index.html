@@ -1,165 +1,398 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VinylStage Linktree</title>
-    <meta name="description" content="VinylStage's LinkTree">
-    <meta name="keywords" content="VinylStage, Vinyl, Link, bio, blog, tech blog">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>VinylStage | 소프트웨어 엔지니어</title>
+    <meta name="description" content="반복 작업을 코드로 바꾸는 소프트웨어 엔지니어 VinylStage의 링크 모음. 포트폴리오, 외주 문의, GitHub, 블로그.">
+    <meta name="theme-color" content="#2346D9">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="VinylStage | 소프트웨어 엔지니어">
+    <meta property="og:description" content="포트폴리오, 외주 문의, GitHub, 블로그 링크 모음">
+    <meta property="og:url" content="https://vinylstage.github.io/">
+    <meta property="og:image" content="https://avatars.githubusercontent.com/u/125565943?v=4">
+    <link rel="icon" href="https://avatars.githubusercontent.com/u/125565943?s=64&v=4">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..900&display=swap">
     <style>
+        :root {
+            --sleeve: #E7E9EE;
+            --paper: #F7F8FA;
+            --ink: #15171C;
+            --ink-soft: #4A5060;
+            --ink-faint: #7C8394;
+            --rule: #CBD0DA;
+            --side-a: #2346D9;
+            --side-a-tint: #E3E8FC;
+            --side-b: #F2B632;
+            --side-b-tint: #FCF1D6;
+            --vinyl: #121318;
+            --font-display: 'Archivo', 'Pretendard', sans-serif;
+            --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html { -webkit-text-size-adjust: 100%; }
+
         body {
-            min-height: 100vh;
             margin: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #0A0E17;
-            background-attachment: fixed;
-            overflow-x: hidden;
-            padding: 24px 20px;
-            font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            background: var(--sleeve);
+            color: var(--ink);
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.5;
+            word-break: keep-all;
+            overflow-wrap: anywhere;
         }
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            z-index: 0;
-            pointer-events: none;
-            background: radial-gradient(circle at 20% 30%, rgba(220, 38, 38, 0.15) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
-            opacity: 1;
-            filter: blur(60px);
-        }
-        .container {
-            position: relative;
-            z-index: 1;
-            margin: auto;
-            background: rgba(17, 24, 39, 0.9);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
-            border-radius: 24px;
-            padding: 48px 32px 40px 32px;
-            max-width: 400px;
+
+        .page {
             width: 100%;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            -webkit-backdrop-filter: blur(16px);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+            display: grid;
+            gap: 28px;
         }
-        .avatar {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #DC2626;
-            box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
-            margin-bottom: 16px;
-        }
-        h1 {
-            font-family: 'Pretendard', 'Inter', sans-serif;
-            font-size: 2.1rem;
-            font-weight: 700;
-            margin: 0 0 8px 0;
-            color: #E2E8F0;
-            letter-spacing: 0.5px;
-        }
-        p {
-            font-family: 'Inter', 'Pretendard', sans-serif;
-            color: #94A3B8;
-            margin-bottom: 32px;
-            font-size: 1.05rem;
-        }
-        .links {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            align-items: center;
-        }
-        .link-btn {
-            font-family: 'Pretendard', 'Inter', sans-serif;
-            font-weight: 600;
-            font-size: 1.1rem;
-            background: #1E293B;
-            color: #E2E8F0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 16px 0;
-            width: 90%;
-            max-width: 340px;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
-            cursor: pointer;
-            transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 280ms ease,
-                        background 200ms ease,
-                        color 200ms ease,
-                        border-color 200ms ease;
-            outline: none;
+
+        .cover {
             position: relative;
             overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-decoration: none;
-            will-change: transform, box-shadow;
-        }
-        .link-btn:hover, .link-btn:focus-visible {
-            background: #DC2626;
+            background: var(--side-a);
             color: #fff;
-            border-color: #DC2626;
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3);
+            border-radius: 6px;
+            padding: 28px 24px 24px;
+            min-height: 248px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            isolation: isolate;
         }
-        .link-btn::after {
-            content: '';
+
+        .disc {
+            --size: 184px;
             position: absolute;
-            left: 0;
-            top: 0;
-            width: 40%;
-            height: 100%;
-            background: linear-gradient(120deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.0) 100%);
-            transform: translateX(-60%) skewX(-20deg);
-            transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-            pointer-events: none;
+            z-index: -1;
+            width: var(--size);
+            height: var(--size);
+            right: calc(var(--size) * -0.3);
+            top: 20px;
+            border-radius: 50%;
+            background:
+                conic-gradient(from 20deg, transparent 0 12%, rgba(255,255,255,0.14) 16%, transparent 22% 62%, rgba(255,255,255,0.09) 66%, transparent 72%),
+                repeating-radial-gradient(circle at center, #1A1C22 0 1px, var(--vinyl) 1px 3px);
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.35), -10px 0 28px rgba(8, 18, 70, 0.45);
+            animation: spin 1.8s linear infinite;
+            animation-play-state: paused;
         }
-        .link-btn:hover::after, .link-btn:focus-visible::after {
-            transform: translateX(160%) skewX(-20deg);
+
+        .disc img {
+            position: absolute;
+            inset: 31%;
+            width: 38%;
+            height: 38%;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 0 3px var(--side-b);
         }
+
+        body:has(.track:hover) .disc,
+        body:has(.track:focus-visible) .disc {
+            animation-play-state: running;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .cover-text {
+            max-width: calc(100% - 120px);
+            min-height: 172px;
+        }
+
+        .name {
+            margin: 0;
+            font-family: var(--font-display);
+            font-stretch: 125%;
+            font-weight: 900;
+            font-size: clamp(1.75rem, 7.4vw, 2.25rem);
+            line-height: 1;
+            letter-spacing: -0.01em;
+        }
+
+        .role {
+            margin: 12px 0 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.92);
+        }
+
+        .intro {
+            margin: 20px 0 0;
+            max-width: 30ch;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.82);
+        }
+
+        .side { display: grid; gap: 4px; }
+
+        .side-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 4px 10px;
+            border-bottom: 2px solid var(--ink);
+        }
+
+        .side-mark {
+            flex: none;
+            display: inline-grid;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-family: var(--font-display);
+            font-stretch: 125%;
+            font-weight: 800;
+            font-size: 0.8125rem;
+        }
+
+        .side-a .side-mark { background: var(--side-a); color: #fff; }
+        .side-b .side-mark { background: var(--side-b); color: var(--ink); }
+
+        .side-title {
+            margin: 0;
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+
+        .side-note {
+            margin-left: auto;
+            font-size: 0.8125rem;
+            color: var(--ink-faint);
+        }
+
+        .tracks {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .tracks li + li { border-top: 1px solid var(--rule); }
+
+        .track {
+            display: grid;
+            grid-template-columns: 2.25rem 1fr auto;
+            align-items: center;
+            column-gap: 8px;
+            min-height: 60px;
+            padding: 10px 4px;
+            color: inherit;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 160ms ease;
+        }
+
+        .track:focus-visible {
+            outline: 3px solid var(--ink);
+            outline-offset: 2px;
+        }
+
+        .side-a .track:hover, .side-a .track:focus-visible { background: var(--side-a-tint); }
+        .side-b .track:hover, .side-b .track:focus-visible { background: var(--side-b-tint); }
+
+        .no {
+            font-family: var(--font-display);
+            font-stretch: 112%;
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: var(--ink-faint);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .side-a .track:hover .no, .side-a .track:focus-visible .no { color: var(--side-a); }
+        .side-b .track:hover .no, .side-b .track:focus-visible .no { color: #9A6B00; }
+
+        .title {
+            display: block;
+            font-size: 1.0625rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .desc {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.875rem;
+            color: var(--ink-soft);
+        }
+
+        .dest {
+            justify-self: end;
+            font-size: 0.75rem;
+            color: var(--ink-faint);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .track.primary .title { color: var(--side-a); }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 4px;
+            font-size: 0.8125rem;
+            color: var(--ink-faint);
+        }
+
+        .footer em { font-style: normal; font-family: var(--font-display); font-stretch: 112%; font-weight: 600; }
+
+        @media (max-width: 599px) {
+            .dest { display: none; }
+            .track { grid-template-columns: 2.25rem 1fr; }
+        }
+
+        @media (max-width: 380px) {
+            .page { padding: 12px 12px 32px; gap: 24px; }
+            .cover { padding: 24px 20px 20px; }
+            .disc { --size: 152px; }
+            .cover-text { max-width: calc(100% - 100px); min-height: 150px; }
+            .track { grid-template-columns: 2rem 1fr; }
+        }
+
+        @media (min-width: 900px) {
+            body { display: grid; place-items: center; }
+            .page {
+                max-width: 1040px;
+                padding: 56px 40px;
+                grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+                column-gap: 56px;
+                row-gap: 36px;
+                align-items: start;
+            }
+            .cover {
+                grid-row: 1 / span 3;
+                position: sticky;
+                top: 56px;
+                aspect-ratio: 1 / 1;
+                min-height: 0;
+                padding: 40px 36px 36px;
+            }
+            .disc { --size: 264px; top: 36px; }
+            .cover-text { max-width: calc(100% - 150px); min-height: 0; }
+            .name { font-size: 2.75rem; }
+            .intro { font-size: 1rem; }
+            .footer { grid-column: 2; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
-            .link-btn { transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease; }
-            .link-btn:hover, .link-btn:focus-visible { transform: none; }
-            .link-btn::after { transition: none; }
-        }
-        @media (max-width: 500px) {
-            .container {
-                padding: 32px 24px 24px 24px;
-            }
-            h1 {
-                font-size: 1.5rem;
-            }
+            .disc { animation: none; }
+            .track { transition: none; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <img class="avatar" src="https://avatars.githubusercontent.com/u/125565943?v=4" alt="VinylStage 프로필" />
-        <h1>VinylStage</h1>
-        <p>it from bit</p>
-        <div class="links">
-            <a class="link-btn" href="https://library.munpia.com/vinylstage" target="_blank" rel="noopener">문피아 서재</a>
-            <a class="link-btn" href="https://vinylims.com" target="_blank" rel="noopener">Vinyl's Log</a>
-            <a class="link-btn" href="https://www.linkedin.com/in/sangbin-lim" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="link-btn" href="https://github.com/VinylStage" target="_blank" rel="noopener">GitHub</a>
-            <a class="link-btn" href="https://blog.naver.com/vinylstudio" target="_blank" rel="noopener">Naver Blog</a>
-            <a class="link-btn" href="https://open.spotify.com/user/bx3u9qn46szyjcqh7wpwzeksu?si=b49bf016ab844baa" target="_blank" rel="noopener">Spotify</a>
-            <a class="link-btn" href="https://www.instagram.com/sang_vinyl/" target="_blank" rel="noopener">Instagram</a>
-            <a class="link-btn" href="https://youtube.com/@vinylstage" target="_blank" rel="noopener">YouTube | VinylStage</a>
-        </div>
-    </div>
+    <main class="page">
+        <header class="cover">
+            <div class="disc" aria-hidden="true">
+                <img src="https://avatars.githubusercontent.com/u/125565943?v=4" alt="">
+            </div>
+            <div class="cover-text">
+                <h1 class="name">Vinyl<br>Stage</h1>
+                <p class="role">소프트웨어 엔지니어</p>
+            </div>
+            <p class="intro">반복 작업을 코드로 바꿉니다. 릴리스 자동화, 서버 점검 자동화, 로그 파이프라인을 만듭니다.</p>
+        </header>
+
+        <section class="side side-a" aria-labelledby="side-a-title">
+            <div class="side-head">
+                <span class="side-mark" aria-hidden="true">A</span>
+                <h2 class="side-title" id="side-a-title">일</h2>
+                <span class="side-note">외주, 협업 문의</span>
+            </div>
+            <ol class="tracks">
+                <li>
+                    <a class="track primary" href="https://portfolio.vinylims.com" target="_blank" rel="noopener">
+                        <span class="no">A1</span>
+                        <span><span class="title">포트폴리오</span><span class="desc">작업 사례와 개선 수치</span></span>
+                        <span class="dest">portfolio.vinylims.com</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="track" href="mailto:sangbinlim9869@gmail.com">
+                        <span class="no">A2</span>
+                        <span><span class="title">외주 문의 메일</span><span class="desc">일정과 범위를 적어 보내 주세요</span></span>
+                        <span class="dest">sangbinlim9869@gmail.com</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="track" href="https://github.com/VinylStage" target="_blank" rel="noopener">
+                        <span class="no">A3</span>
+                        <span><span class="title">GitHub</span><span class="desc">공개 프로젝트와 코드</span></span>
+                        <span class="dest">github.com</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="track" href="https://www.linkedin.com/in/sangbin-lim" target="_blank" rel="noopener">
+                        <span class="no">A4</span>
+                        <span><span class="title">LinkedIn</span><span class="desc">경력</span></span>
+                        <span class="dest">linkedin.com</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="track" href="https://vinylims.com" target="_blank" rel="noopener">
+                        <span class="no">A5</span>
+                        <span><span class="title">Vinyl's Log</span><span class="desc">블로그</span></span>
+                        <span class="dest">vinylims.com</span>
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+        <section class="side side-b" aria-labelledby="side-b-title">
+            <div class="side-head">
+                <span class="side-mark" aria-hidden="true">B</span>
+                <h2 class="side-title" id="side-b-title">그 밖의 기록</h2>
+                <span class="side-note">영상, 글, 음악</span>
+            </div>
+            <ol class="tracks">
+                <li>
+                    <a class="track" href="https://youtube.com/@vinylstage" target="_blank" rel="noopener">
+                        <span class="no">B1</span>
+                        <span><span class="title">YouTube</span><span class="desc">@vinylstage</span></span>
+                        <span class="dest">youtube.com</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="track" href="https://blog.naver.com/vinylstudio" target="_blank" rel="noopener">
+                        <span class="no">B2</span>
+                        <span><span class="title">네이버 블로그</span><span class="desc">vinylstudio</span></span>
+                        <span class="dest">blog.naver.com</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="track" href="https://www.instagram.com/sang_vinyl/" target="_blank" rel="noopener">
+                        <span class="no">B3</span>
+                        <span><span class="title">Instagram</span><span class="desc">@sang_vinyl</span></span>
+                        <span class="dest">instagram.com</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="track" href="https://open.spotify.com/user/bx3u9qn46szyjcqh7wpwzeksu?si=b49bf016ab844baa" target="_blank" rel="noopener">
+                        <span class="no">B4</span>
+                        <span><span class="title">Spotify</span><span class="desc">듣는 음악</span></span>
+                        <span class="dest">spotify.com</span>
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+        <footer class="footer">
+            <em>it from bit</em>
+            <span>VinylStage</span>
+        </footer>
+    </main>
 </body>
 </html>
