@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VinylStage | 소프트웨어 엔지니어</title>
-    <meta name="description" content="소프트웨어 엔지니어 VinylStage의 링크 모음. 포트폴리오, 외주 문의, 블로그, GitHub.">
+    <meta name="description" content="이야기를 만드는 도구를 만들고, 그 도구로 이야기를 만드는 VinylStage의 링크 모음. 블로그, 포트폴리오, GitHub.">
     <meta name="theme-color" content="#0A0E17">
     <meta property="og:type" content="profile">
     <meta property="og:title" content="VinylStage | 소프트웨어 엔지니어">
-    <meta property="og:description" content="포트폴리오, 외주 문의, 블로그, GitHub 링크 모음">
+    <meta property="og:description" content="블로그, 포트폴리오, GitHub 링크 모음">
     <meta property="og:url" content="https://vinylstage.github.io/">
     <meta property="og:image" content="https://avatars.githubusercontent.com/u/125565943?v=4">
     <link rel="icon" href="https://avatars.githubusercontent.com/u/125565943?s=64&v=4">
@@ -16,17 +16,17 @@
     <style>
         :root {
             --bg: #0A0E17;
-            --surface: #111827;
-            --surface-hover: #1E293B;
-            --line: rgba(100, 116, 139, 0.22);
-            --text: #E2E8F0;
-            --text-soft: #94A3B8;
-            --text-faint: #64748B;
-            --red: #DC2626;
-            --red-hover: #EF4444;
-            --red-glow: rgba(220, 38, 38, 0.15);
-            --blue: #3B82F6;
-            --blue-hover: #60A5FA;
+            --surface: #121826;
+            --surface-hover: #182032;
+            --line: rgba(154, 163, 178, 0.16);
+            --text: #E6E8EC;
+            --text-soft: #9AA3B2;
+            --text-faint: #808A9B;
+            --crimson: #C8323F;
+            --crimson-text: #E8838C;
+            --crimson-pale: #F2C4C8;
+            --wine: #3A0E16;
+            --wine-hover: #4A121C;
             --font: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
             --font-mono: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
         }
@@ -52,9 +52,7 @@
             inset: 0;
             z-index: 0;
             pointer-events: none;
-            background:
-                radial-gradient(circle at 18% 22%, rgba(220, 38, 38, 0.16) 0%, transparent 48%),
-                radial-gradient(circle at 82% 78%, rgba(59, 130, 246, 0.11) 0%, transparent 50%);
+            background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(200, 50, 63, 0.14) 0%, transparent 70%);
         }
 
         .wrap {
@@ -76,8 +74,8 @@
             border-radius: 50%;
             object-fit: cover;
             background: #fff;
-            border: 3px solid var(--red);
-            box-shadow: 0 0 28px rgba(220, 38, 38, 0.35);
+            border: 3px solid var(--crimson);
+            box-shadow: 0 0 28px rgba(200, 50, 63, 0.3);
         }
 
         .name {
@@ -90,7 +88,7 @@
         .tagline {
             margin: 4px 0 0;
             font-size: 0.875rem;
-            color: var(--red);
+            color: var(--crimson-text);
             font-weight: 600;
         }
 
@@ -149,12 +147,12 @@
 
         .link:hover {
             background: var(--surface-hover);
-            border-color: rgba(148, 163, 184, 0.4);
+            border-color: rgba(200, 50, 63, 0.55);
             transform: translateY(-2px);
         }
 
         .link:focus-visible, .social a:focus-visible {
-            outline: 3px solid #fff;
+            outline: 3px solid var(--crimson-text);
             outline-offset: 3px;
         }
 
@@ -168,21 +166,14 @@
 
         .link small.mono { font-family: var(--font-mono); font-size: 0.75rem; }
 
-        .link.story svg { color: var(--red); }
-        .link.story:hover { border-color: rgba(220, 38, 38, 0.6); }
-        .link.dev svg { color: var(--blue); }
-        .link.dev:hover { border-color: rgba(59, 130, 246, 0.6); }
-
         .link.featured {
-            background: var(--red);
-            border-color: var(--red);
-            color: #fff;
-            box-shadow: 0 10px 32px var(--red-glow);
+            background: var(--wine);
+            border-color: var(--crimson);
         }
 
-        .link.featured svg { color: #fff; }
-        .link.featured small { color: rgba(255, 255, 255, 0.8); }
-        .link.featured:hover { background: var(--red-hover); border-color: var(--red-hover); }
+        .link.featured svg { color: var(--crimson-text); }
+        .link.featured small { color: var(--crimson-pale); }
+        .link.featured:hover { background: var(--wine-hover); border-color: var(--crimson-text); }
 
 
         .social {
@@ -247,10 +238,7 @@
 <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
-        <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
         <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol>
-        <symbol id="i-gamepad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/></symbol>
-        <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></symbol>
         <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
         <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm2.5 7v8h2.6v-8H6.5Zm1.3-4.2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM11 10v8h2.6v-4.3c0-1.1.6-1.7 1.4-1.7s1.3.6 1.3 1.7V18H19v-4.8c0-2.4-1.3-3.4-3-3.4-1.1 0-1.9.5-2.4 1.2V10H11Z"/></symbol>
         <symbol id="i-youtube" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
@@ -274,14 +262,6 @@
                     <small>소설, 개발 기록, 일상</small>
                 </a>
             </li>
-            <!-- game link: title and URL pending -->
-            <li>
-                <a class="link story has-sub" href="https://github.com/VinylStage/horror-story-generator" target="_blank" rel="noopener">
-                    <svg aria-hidden="true"><use href="#i-book"/></svg>
-                    호러 스토리 생성기
-                    <small>이야기를 뽑아내는 도구</small>
-                </a>
-            </li>
             <li>
                 <a class="link" href="https://youtube.com/@vinylstage" target="_blank" rel="noopener">
                     <svg aria-hidden="true"><use href="#i-youtube"/></svg>
@@ -295,21 +275,14 @@
                 </a>
             </li>
             <li>
-                <a class="link dev has-sub" href="https://portfolio.vinylims.com" target="_blank" rel="noopener">
+                <a class="link has-sub" href="https://portfolio.vinylims.com" target="_blank" rel="noopener">
                     <svg aria-hidden="true"><use href="#i-grid"/></svg>
                     포트폴리오
                     <small class="mono">portfolio.vinylims.com</small>
                 </a>
             </li>
             <li>
-                <a class="link dev has-sub" href="mailto:sangbinlim9869@gmail.com">
-                    <svg aria-hidden="true"><use href="#i-mail"/></svg>
-                    외주 문의
-                    <small class="mono">sangbinlim9869@gmail.com</small>
-                </a>
-            </li>
-            <li>
-                <a class="link dev" href="https://github.com/VinylStage" target="_blank" rel="noopener">
+                <a class="link" href="https://github.com/VinylStage" target="_blank" rel="noopener">
                     <svg aria-hidden="true"><use href="#i-github"/></svg>
                     GitHub
                 </a>
@@ -321,7 +294,6 @@
             <li><a href="https://www.linkedin.com/in/sangbin-lim" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg><span class="sr-only">LinkedIn</span></a></li>
             <li><a href="https://www.instagram.com/sang_vinyl/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span class="sr-only">Instagram</span></a></li>
             <li><a href="https://open.spotify.com/user/bx3u9qn46szyjcqh7wpwzeksu?si=b49bf016ab844baa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg><span class="sr-only">Spotify</span></a></li>
-            <li><a href="mailto:sangbinlim9869@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="sr-only">메일</span></a></li>
         </ul>
 
         <p class="footer">it from bit</p>
