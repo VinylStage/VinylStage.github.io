@@ -4,33 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VinylStage | 소프트웨어 엔지니어</title>
-    <meta name="description" content="반복 작업을 코드로 바꾸는 소프트웨어 엔지니어 VinylStage의 링크 모음. 포트폴리오, 외주 문의, GitHub, 블로그.">
-    <meta name="theme-color" content="#2346D9">
+    <meta name="description" content="소프트웨어 엔지니어 VinylStage의 링크 모음. 포트폴리오, 외주 문의, 블로그, GitHub.">
+    <meta name="theme-color" content="#0A0E17">
     <meta property="og:type" content="profile">
     <meta property="og:title" content="VinylStage | 소프트웨어 엔지니어">
-    <meta property="og:description" content="포트폴리오, 외주 문의, GitHub, 블로그 링크 모음">
+    <meta property="og:description" content="포트폴리오, 외주 문의, 블로그, GitHub 링크 모음">
     <meta property="og:url" content="https://vinylstage.github.io/">
     <meta property="og:image" content="https://avatars.githubusercontent.com/u/125565943?v=4">
     <link rel="icon" href="https://avatars.githubusercontent.com/u/125565943?s=64&v=4">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..900&display=swap">
     <style>
         :root {
-            --sleeve: #E7E9EE;
-            --paper: #F7F8FA;
-            --ink: #15171C;
-            --ink-soft: #4A5060;
-            --ink-faint: #7C8394;
-            --rule: #CBD0DA;
-            --side-a: #2346D9;
-            --side-a-tint: #E3E8FC;
-            --side-b: #F2B632;
-            --side-b-tint: #FCF1D6;
-            --vinyl: #121318;
-            --font-display: 'Archivo', 'Pretendard', sans-serif;
-            --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            --bg: #0A0E17;
+            --surface: #111827;
+            --surface-hover: #1E293B;
+            --line: rgba(100, 116, 139, 0.22);
+            --text: #E2E8F0;
+            --text-soft: #94A3B8;
+            --text-faint: #64748B;
+            --red: #DC2626;
+            --red-hover: #EF4444;
+            --red-glow: rgba(220, 38, 38, 0.15);
+            --blue: #3B82F6;
+            --blue-hover: #60A5FA;
+            --font: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            --font-mono: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
         }
 
         *, *::before, *::after { box-sizing: border-box; }
@@ -40,359 +38,293 @@
         body {
             margin: 0;
             min-height: 100vh;
-            background: var(--sleeve);
-            color: var(--ink);
-            font-family: var(--font-body);
-            font-size: 16px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
             line-height: 1.5;
             word-break: keep-all;
             overflow-wrap: anywhere;
         }
 
-        .page {
-            width: 100%;
-            max-width: 480px;
-            margin: 0 auto;
-            padding: 20px 16px 40px;
-            display: grid;
-            gap: 28px;
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 18% 22%, rgba(220, 38, 38, 0.16) 0%, transparent 48%),
+                radial-gradient(circle at 82% 78%, rgba(59, 130, 246, 0.11) 0%, transparent 50%);
         }
 
-        .cover {
+        .wrap {
             position: relative;
-            overflow: hidden;
-            background: var(--side-a);
-            color: #fff;
-            border-radius: 6px;
-            padding: 28px 24px 24px;
-            min-height: 248px;
+            z-index: 1;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 56px 20px 40px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            isolation: isolate;
+            align-items: center;
+            text-align: center;
         }
 
-        .disc {
-            --size: 184px;
-            position: absolute;
-            z-index: -1;
-            width: var(--size);
-            height: var(--size);
-            right: calc(var(--size) * -0.3);
-            top: 20px;
-            border-radius: 50%;
-            background:
-                conic-gradient(from 20deg, transparent 0 12%, rgba(255,255,255,0.14) 16%, transparent 22% 62%, rgba(255,255,255,0.09) 66%, transparent 72%),
-                repeating-radial-gradient(circle at center, #1A1C22 0 1px, var(--vinyl) 1px 3px);
-            box-shadow: 0 0 0 1px rgba(0,0,0,0.35), -10px 0 28px rgba(8, 18, 70, 0.45);
-            animation: spin 1.8s linear infinite;
-            animation-play-state: paused;
-        }
-
-        .disc img {
-            position: absolute;
-            inset: 31%;
-            width: 38%;
-            height: 38%;
+        .avatar {
+            width: 104px;
+            height: 104px;
             border-radius: 50%;
             object-fit: cover;
-            box-shadow: 0 0 0 3px var(--side-b);
-        }
-
-        body:has(.track:hover) .disc,
-        body:has(.track:focus-visible) .disc {
-            animation-play-state: running;
-        }
-
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        .cover-text {
-            max-width: calc(100% - 120px);
-            min-height: 172px;
+            background: #fff;
+            border: 3px solid var(--red);
+            box-shadow: 0 0 28px rgba(220, 38, 38, 0.35);
         }
 
         .name {
-            margin: 0;
-            font-family: var(--font-display);
-            font-stretch: 125%;
-            font-weight: 900;
-            font-size: clamp(1.75rem, 7.4vw, 2.25rem);
-            line-height: 1;
+            margin: 18px 0 0;
+            font-size: 1.625rem;
+            font-weight: 800;
             letter-spacing: -0.01em;
         }
 
-        .role {
-            margin: 12px 0 0;
-            font-size: 1rem;
+        .tagline {
+            margin: 4px 0 0;
+            font-size: 0.875rem;
+            color: var(--red);
             font-weight: 600;
-            color: rgba(255,255,255,0.92);
         }
 
-        .intro {
-            margin: 20px 0 0;
-            max-width: 30ch;
+        .role {
+            margin: 10px 0 0;
             font-size: 0.9375rem;
-            line-height: 1.6;
-            color: rgba(255,255,255,0.82);
+            font-weight: 500;
+            color: var(--text-soft);
         }
 
-        .side { display: grid; gap: 4px; }
+        .bio {
+            margin: 16px 0 0;
+            max-width: 30ch;
+            font-size: 1.0625rem;
+            font-weight: 600;
+            line-height: 1.55;
+            color: var(--text);
+        }
 
-        .side-head {
+        .links {
+            width: 100%;
+            margin: 32px 0 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link {
+            position: relative;
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 0 4px 10px;
-            border-bottom: 2px solid var(--ink);
-        }
-
-        .side-mark {
-            flex: none;
-            display: inline-grid;
-            place-items: center;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            font-family: var(--font-display);
-            font-stretch: 125%;
-            font-weight: 800;
-            font-size: 0.8125rem;
-        }
-
-        .side-a .side-mark { background: var(--side-a); color: #fff; }
-        .side-b .side-mark { background: var(--side-b); color: var(--ink); }
-
-        .side-title {
-            margin: 0;
-            font-size: 1.125rem;
-            font-weight: 700;
-        }
-
-        .side-note {
-            margin-left: auto;
-            font-size: 0.8125rem;
-            color: var(--ink-faint);
-        }
-
-        .tracks {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .tracks li + li { border-top: 1px solid var(--rule); }
-
-        .track {
-            display: grid;
-            grid-template-columns: 2.25rem 1fr auto;
-            align-items: center;
-            column-gap: 8px;
-            min-height: 60px;
-            padding: 10px 4px;
-            color: inherit;
+            justify-content: center;
+            min-height: 58px;
+            padding: 12px 56px;
+            border-radius: 14px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: 600;
             text-decoration: none;
-            border-radius: 4px;
-            transition: background-color 160ms ease;
+            transition: background-color 180ms ease, border-color 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .track:focus-visible {
-            outline: 3px solid var(--ink);
-            outline-offset: 2px;
+        .link svg {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            width: 22px;
+            height: 22px;
+            margin-top: -11px;
+            color: var(--text-soft);
         }
 
-        .side-a .track:hover, .side-a .track:focus-visible { background: var(--side-a-tint); }
-        .side-b .track:hover, .side-b .track:focus-visible { background: var(--side-b-tint); }
-
-        .no {
-            font-family: var(--font-display);
-            font-stretch: 112%;
-            font-weight: 700;
-            font-size: 0.875rem;
-            color: var(--ink-faint);
-            font-variant-numeric: tabular-nums;
+        .link:hover {
+            background: var(--surface-hover);
+            border-color: rgba(148, 163, 184, 0.4);
+            transform: translateY(-2px);
         }
 
-        .side-a .track:hover .no, .side-a .track:focus-visible .no { color: var(--side-a); }
-        .side-b .track:hover .no, .side-b .track:focus-visible .no { color: #9A6B00; }
-
-        .title {
-            display: block;
-            font-size: 1.0625rem;
-            font-weight: 700;
-            line-height: 1.3;
+        .link:focus-visible, .social a:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 3px;
         }
 
-        .desc {
-            display: block;
-            margin-top: 2px;
-            font-size: 0.875rem;
-            color: var(--ink-soft);
+        .link.has-sub { flex-direction: column; gap: 2px; }
+
+        .link small {
+            font-size: 0.8125rem;
+            font-weight: 400;
+            color: var(--text-faint);
         }
 
-        .dest {
-            justify-self: end;
-            font-size: 0.75rem;
-            color: var(--ink-faint);
-            text-align: right;
+        .link small.mono { font-family: var(--font-mono); font-size: 0.75rem; }
+
+        .link.story svg { color: var(--red); }
+        .link.story:hover { border-color: rgba(220, 38, 38, 0.6); }
+        .link.dev svg { color: var(--blue); }
+        .link.dev:hover { border-color: rgba(59, 130, 246, 0.6); }
+
+        .link.featured {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+            box-shadow: 0 10px 32px var(--red-glow);
+        }
+
+        .link.featured svg { color: #fff; }
+        .link.featured small { color: rgba(255, 255, 255, 0.8); }
+        .link.featured:hover { background: var(--red-hover); border-color: var(--red-hover); }
+
+
+        .social {
+            display: flex;
+            gap: 8px;
+            margin: 32px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .social a {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            color: var(--text-soft);
+            transition: color 160ms ease, background-color 160ms ease;
+        }
+
+        .social a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+        .social svg { width: 22px; height: 22px; }
+
+        .footer {
+            margin-top: 28px;
+            font-size: 0.8125rem;
+            color: var(--text-faint);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
             white-space: nowrap;
         }
 
-        .track.primary .title { color: var(--side-a); }
-
-        .footer {
-            display: flex;
-            justify-content: space-between;
-            padding: 0 4px;
-            font-size: 0.8125rem;
-            color: var(--ink-faint);
-        }
-
-        .footer em { font-style: normal; font-family: var(--font-display); font-stretch: 112%; font-weight: 600; }
-
-        @media (max-width: 599px) {
-            .dest { display: none; }
-            .track { grid-template-columns: 2.25rem 1fr; }
-        }
-
         @media (max-width: 380px) {
-            .page { padding: 12px 12px 32px; gap: 24px; }
-            .cover { padding: 24px 20px 20px; }
-            .disc { --size: 152px; }
-            .cover-text { max-width: calc(100% - 100px); min-height: 150px; }
-            .track { grid-template-columns: 2rem 1fr; }
+            .wrap { padding: 40px 14px 32px; }
+            .avatar { width: 92px; height: 92px; }
+            .name { font-size: 1.5rem; }
+            .link { padding: 12px 48px; font-size: 0.9375rem; }
+            .link svg { left: 14px; }
         }
 
-        @media (min-width: 900px) {
-            body { display: grid; place-items: center; }
-            .page {
-                max-width: 1040px;
-                padding: 56px 40px;
-                grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
-                column-gap: 56px;
-                row-gap: 36px;
-                align-items: start;
-            }
-            .cover {
-                grid-row: 1 / span 3;
-                position: sticky;
-                top: 56px;
-                aspect-ratio: 1 / 1;
-                min-height: 0;
-                padding: 40px 36px 36px;
-            }
-            .disc { --size: 264px; top: 36px; }
-            .cover-text { max-width: calc(100% - 150px); min-height: 0; }
-            .name { font-size: 2.75rem; }
-            .intro { font-size: 1rem; }
-            .footer { grid-column: 2; }
+        @media (min-width: 768px) {
+            .wrap { padding-top: 80px; }
+            .avatar { width: 112px; height: 112px; }
+            .name { font-size: 1.875rem; }
+            .bio { font-size: 1rem; }
+            .link { min-height: 62px; font-size: 1.0625rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .disc { animation: none; }
-            .track { transition: none; }
+            .link, .social a { transition: none; }
+            .link:hover { transform: none; }
         }
     </style>
 </head>
 <body>
-    <main class="page">
-        <header class="cover">
-            <div class="disc" aria-hidden="true">
-                <img src="https://avatars.githubusercontent.com/u/125565943?v=4" alt="">
-            </div>
-            <div class="cover-text">
-                <h1 class="name">Vinyl<br>Stage</h1>
-                <p class="role">소프트웨어 엔지니어</p>
-            </div>
-            <p class="intro">반복 작업을 코드로 바꿉니다. 릴리스 자동화, 서버 점검 자동화, 로그 파이프라인을 만듭니다.</p>
-        </header>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol>
+        <symbol id="i-gamepad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm2.5 7v8h2.6v-8H6.5Zm1.3-4.2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM11 10v8h2.6v-4.3c0-1.1.6-1.7 1.4-1.7s1.3.6 1.3 1.7V18H19v-4.8c0-2.4-1.3-3.4-3-3.4-1.1 0-1.9.5-2.4 1.2V10H11Z"/></symbol>
+        <symbol id="i-youtube" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+        <symbol id="i-naver" viewBox="-4 -4 32 32" fill="currentColor"><path d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/></symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+        <symbol id="i-spotify" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></symbol>
+    </svg>
 
-        <section class="side side-a" aria-labelledby="side-a-title">
-            <div class="side-head">
-                <span class="side-mark" aria-hidden="true">A</span>
-                <h2 class="side-title" id="side-a-title">일</h2>
-                <span class="side-note">외주, 협업 문의</span>
-            </div>
-            <ol class="tracks">
-                <li>
-                    <a class="track primary" href="https://portfolio.vinylims.com" target="_blank" rel="noopener">
-                        <span class="no">A1</span>
-                        <span><span class="title">포트폴리오</span><span class="desc">작업 사례와 개선 수치</span></span>
-                        <span class="dest">portfolio.vinylims.com</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="track" href="mailto:sangbinlim9869@gmail.com">
-                        <span class="no">A2</span>
-                        <span><span class="title">외주 문의 메일</span><span class="desc">일정과 범위를 적어 보내 주세요</span></span>
-                        <span class="dest">sangbinlim9869@gmail.com</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="track" href="https://github.com/VinylStage" target="_blank" rel="noopener">
-                        <span class="no">A3</span>
-                        <span><span class="title">GitHub</span><span class="desc">공개 프로젝트와 코드</span></span>
-                        <span class="dest">github.com</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="track" href="https://www.linkedin.com/in/sangbin-lim" target="_blank" rel="noopener">
-                        <span class="no">A4</span>
-                        <span><span class="title">LinkedIn</span><span class="desc">경력</span></span>
-                        <span class="dest">linkedin.com</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="track" href="https://vinylims.com" target="_blank" rel="noopener">
-                        <span class="no">A5</span>
-                        <span><span class="title">Vinyl's Log</span><span class="desc">블로그</span></span>
-                        <span class="dest">vinylims.com</span>
-                    </a>
-                </li>
-            </ol>
-        </section>
+    <main class="wrap">
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/125565943?v=4" alt="VinylStage 프로필 이미지">
+        <h1 class="name">VinylStage</h1>
+        <p class="tagline">호러 깎는 노인</p>
+        <p class="bio">이야기를 만드는 도구를 만들고, 그 도구로 이야기를 만듭니다.</p>
+        <p class="role">소프트웨어 엔지니어, SIEM 플랫폼 개발 리딩</p>
 
-        <section class="side side-b" aria-labelledby="side-b-title">
-            <div class="side-head">
-                <span class="side-mark" aria-hidden="true">B</span>
-                <h2 class="side-title" id="side-b-title">그 밖의 기록</h2>
-                <span class="side-note">영상, 글, 음악</span>
-            </div>
-            <ol class="tracks">
-                <li>
-                    <a class="track" href="https://youtube.com/@vinylstage" target="_blank" rel="noopener">
-                        <span class="no">B1</span>
-                        <span><span class="title">YouTube</span><span class="desc">@vinylstage</span></span>
-                        <span class="dest">youtube.com</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="track" href="https://blog.naver.com/vinylstudio" target="_blank" rel="noopener">
-                        <span class="no">B2</span>
-                        <span><span class="title">네이버 블로그</span><span class="desc">vinylstudio</span></span>
-                        <span class="dest">blog.naver.com</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="track" href="https://www.instagram.com/sang_vinyl/" target="_blank" rel="noopener">
-                        <span class="no">B3</span>
-                        <span><span class="title">Instagram</span><span class="desc">@sang_vinyl</span></span>
-                        <span class="dest">instagram.com</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="track" href="https://open.spotify.com/user/bx3u9qn46szyjcqh7wpwzeksu?si=b49bf016ab844baa" target="_blank" rel="noopener">
-                        <span class="no">B4</span>
-                        <span><span class="title">Spotify</span><span class="desc">듣는 음악</span></span>
-                        <span class="dest">spotify.com</span>
-                    </a>
-                </li>
-            </ol>
-        </section>
+        <ul class="links">
+            <li>
+                <a class="link featured has-sub" href="https://vinylims.com" target="_blank" rel="noopener">
+                    <svg aria-hidden="true"><use href="#i-pen"/></svg>
+                    Vinyl's Log
+                    <small>소설, 개발 기록, 일상</small>
+                </a>
+            </li>
+            <!-- game link: title and URL pending -->
+            <li>
+                <a class="link story has-sub" href="https://github.com/VinylStage/horror-story-generator" target="_blank" rel="noopener">
+                    <svg aria-hidden="true"><use href="#i-book"/></svg>
+                    호러 스토리 생성기
+                    <small>이야기를 뽑아내는 도구</small>
+                </a>
+            </li>
+            <li>
+                <a class="link" href="https://youtube.com/@vinylstage" target="_blank" rel="noopener">
+                    <svg aria-hidden="true"><use href="#i-youtube"/></svg>
+                    YouTube
+                </a>
+            </li>
+            <li>
+                <a class="link" href="https://blog.naver.com/vinylstudio" target="_blank" rel="noopener">
+                    <svg aria-hidden="true"><use href="#i-naver"/></svg>
+                    네이버 블로그
+                </a>
+            </li>
+            <li>
+                <a class="link dev has-sub" href="https://portfolio.vinylims.com" target="_blank" rel="noopener">
+                    <svg aria-hidden="true"><use href="#i-grid"/></svg>
+                    포트폴리오
+                    <small class="mono">portfolio.vinylims.com</small>
+                </a>
+            </li>
+            <li>
+                <a class="link dev has-sub" href="mailto:sangbinlim9869@gmail.com">
+                    <svg aria-hidden="true"><use href="#i-mail"/></svg>
+                    외주 문의
+                    <small class="mono">sangbinlim9869@gmail.com</small>
+                </a>
+            </li>
+            <li>
+                <a class="link dev" href="https://github.com/VinylStage" target="_blank" rel="noopener">
+                    <svg aria-hidden="true"><use href="#i-github"/></svg>
+                    GitHub
+                </a>
+            </li>
+        </ul>
 
-        <footer class="footer">
-            <em>it from bit</em>
-            <span>VinylStage</span>
-        </footer>
+        <ul class="social">
+            <li><a href="https://github.com/VinylStage" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">GitHub</span></a></li>
+            <li><a href="https://www.linkedin.com/in/sangbin-lim" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg><span class="sr-only">LinkedIn</span></a></li>
+            <li><a href="https://www.instagram.com/sang_vinyl/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span class="sr-only">Instagram</span></a></li>
+            <li><a href="https://open.spotify.com/user/bx3u9qn46szyjcqh7wpwzeksu?si=b49bf016ab844baa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg><span class="sr-only">Spotify</span></a></li>
+            <li><a href="mailto:sangbinlim9869@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="sr-only">메일</span></a></li>
+        </ul>
+
+        <p class="footer">it from bit</p>
     </main>
 </body>
 </html>
