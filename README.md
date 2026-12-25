@@ -8,6 +8,7 @@ VinylStage 링크 모음 페이지. https://vinylstage.github.io/
 - 레이아웃은 일반적인 링크트리 형식: 프로필, 소개, 버튼 목록, 소셜 아이콘
 - 버튼 순서: 블로그 Vinyl's Log(강조) → 비닐무대 YouTube → 포트폴리오, GitHub
 - `게임과 영상` 묶음: 코인세탁소 → 국제누수조사국 YouTube, Instagram → 티라노 vs 호랑이 → 스튜디오 GitHub. 열리는 페이지가 있는 것만 넣는다
+- `준비 중인 게임` 묶음: 안전수칙은 피로 쓰여진다 → 굿보이 → 마르기 전에. 아직 열 페이지가 없어 `<a>` 대신 `<div>`로 두고, 페이지가 생기면 `게임과 영상`으로 옮긴다
 - 아이콘: Lucide(ISC), Simple Icons(CC0)의 SVG 경로를 인라인 `<symbol>`로 포함. LinkedIn 아이콘은 직접 그린 도형
 
 ## 색
